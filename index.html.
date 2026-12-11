@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Seoul ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #526b87;
+}
+
+header {
+  background: #dceafa;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #547da8;
+}
+
+nav a {
+  text-decoration: none;
+  color: #54718f;
+  margin: 0 8px;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #dceafa, #f9e4ef);
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 8vw, 58px);
+  color: #547da8;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  color: #71849a;
+}
+
+.search {
+  width: min(100%, 420px);
+  padding: 14px 18px;
+  border: 1px solid #d5dfed;
+  border-radius: 25px;
+  outline: none;
+  background: white;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  margin-bottom: 10px;
+  color: #547da8;
+}
+
+.subtitle {
+  font-size: 13px;
+  margin-bottom: 22px;
+  color: #8294a9;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 20px;
+  background: #e1eafa;
+  color: #58799e;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #edccdf;
+  color: #865675;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 22px 12px;
+  border-radius: 17px;
+  text-align: center;
+  border: 1px solid #e6eaf2;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px #a9bfd433;
+}
+
+.symbol {
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #dceafa, #f8dce9);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 13px;
+  font-size: 25px;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #58799e;
+  margin-bottom: 7px;
+}
+
+.card p {
+  font-size: 11px;
+  color: #a0aabd;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #dceafa;
+  color: #6d87a6;
+  font-size: 12px;
+}
+
+#details {
+  display: none;
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 17px;
+  line-height: 1.8;
+}
+
+.back {
+  border: none;
+  background: #f5dfeb;
+  color: #865675;
+  padding: 10px 18px;
+  border-radius: 20px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">dear seoul ♡</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#groups">Groups</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Dear Seoul ♡</h1>
+  <p>A little home for everything K-pop.</p>
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="⌕ Search your favourite groups..."
+  >
+</section>
+
+<main id="groups">
+
+  <h2 class="section-title">Explore the archive</h2>
+  <p class="subtitle">
+    Find your favourite groups and discover new ones.
+  </p>
+
+  <div class="filters">
+    <button class="active" data-filter="all">All groups</button>
+    <button data-filter="4th">4th generation</button>
+    <button data-filter="5th">5th generation</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div id="details">
+    <h2 id="detailName"></h2>
+    <p id="detailInfo"></p>
+    <button class="back" onclick="closeDetails()">← Back to groups</button>
+  </div>
+
+</main>
+
+<footer id="about">
+  <p>dear seoul ♡</p>
+  <p>A fan-made K-pop archive.</p>
+  <p>Made with love for K-pop fans.</p>
+</footer>
+
+<script>
+const groups = [
+  {name:"Stray Kids", gen:"4th", type:"Boy group"},
+  {name:"ENHYPEN", gen:"4th", type:"Boy group"},
+  {name:"ATEEZ", gen:"4th", type:"Boy group"},
+  {name:"TXT", gen:"4th", type:"Boy group"},
+  {name:"ITZY", gen:"4th", type:"Girl group"},
+  {name:"aespa", gen:"4th", type:"Girl group"},
+  {name:"IVE", gen:"4th", type:"Girl group"},
+  {name:"LE SSERAFIM", gen:"4th", type:"Girl group"},
+  {name:"NMIXX", gen:"4th", type:"Girl group"},
+  {name:"ZEROBASEONE", gen:"5th", type:"Boy group"},
+  {name:"RIIZE", gen:"5th", type:"Boy group"},
+  {name:"BOYNEXTDOOR", gen:"5th", type:"Boy group"},
+  {name:"TWS", gen:"5th", type:"Boy group"},
+  {name:"ILLIT", gen:"5th", type:"Girl group"},
+  {name:"BABYMONSTER", gen:"5th", type:"Girl group"},
+  {name:"KISS OF LIFE", gen:"5th", type:"Girl group"},
+  {name:"CORTIS", gen:"5th", type:"Boy group"}
+];
+
+let currentFilter = "all";
+
+function renderGroups() {
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const grid = document.getElementById("grid");
+
+  const filtered = groups.filter(group => {
+    const matchesSearch =
+      group.name.toLowerCase().includes(search);
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      group.gen === currentFilter;
+
+    return matchesSearch && matchesFilter;
+  });
+
+  grid.innerHTML = "";
+
+  filtered.forEach(group => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const symbol = document.createElement("div");
+    symbol.className = "symbol";
+    symbol.textContent = "♡";
+
+    const title = document.createElement("h3");
+    title.textContent = group.name;
+
+    const info = document.createElement("p");
+    info.textContent = group.gen + " generation · " + group.type;
+
+    card.append(symbol, title, info);
+    card.onclick = () => showDetails(group);
+
+    grid.appendChild(card);
+  });
+
+  if (filtered.length === 0) {
+    grid.textContent = "No groups found ♡";
+  }
+}
+
+function showDetails(group) {
+  document.getElementById("detailName").textContent =
+    group.name + " ♡";
+
+  document.getElementById("detailInfo").textContent =
+    group.type + " · " + group.gen +
+    " generation. More group information coming soon!";
+
+  document.getElementById("details").style.display = "block";
+  document.getElementById("grid").style.display = "none";
+}
+
+function closeDetails() {
+  document.getElementById("details").style.display = "none";
+  document.getElementById("grid").style.display = "grid";
+}
+
+document.getElementById("search")
+  .addEventListener("input", renderGroups);
+
+document.querySelectorAll(".filters button")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filters button")
+        .forEach(b => b.classList.remove("active"));
+
+      button.classList.add("active");
+      currentFilter = button.dataset.filter;
+      renderGroups();
+    });
+  });
+
+renderGroups();
+</script>
+
+</body>
+</html>
